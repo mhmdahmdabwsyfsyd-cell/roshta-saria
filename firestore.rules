@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isPatient() {
+      return signedIn() && userRole() == 'patient';
+    }
+
+    function isPharmacy() {
+      return signedIn() && userRole() == 'pharmacy';
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid);
+      allow delete: if isOwner(uid);
+
+      match /notifications/{notificationId} {
+        allow read, update, delete: if isOwner(uid);
+        allow create: if isPharmacy();
+      }
+    }
+
+    match /requests/{requestId} {
+      allow read: if signedIn()
+        && (resource.data.patientId == request.auth.uid
+          || (isPharmacy() && resource.data.status in ['pending', 'accepted']))
+        || signedIn() && isOwner(resource.data.acceptedBy);
+
+      allow create: if isPatient()
+        && request.resource.data.patientId == request.auth.uid
+        && request.resource.data.status == 'pending';
+
+      allow update: if signedIn()
+        && (
+          (
+            resource.data.patientId == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['status', 'cancelledAt', 'closedAt'])
+            && request.resource.data.status in ['cancelled', 'closed']
+          )
+          || (
+            isPharmacy()
+            && resource.data.status == 'pending'
+            && request.resource.data.status == 'accepted'
+            && request.resource.data.acceptedBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'status', 'acceptedBy', 'acceptedPharmacyName',
+              'acceptedPharmacyPhone', 'acceptedPharmacyLocation', 'acceptedAt'
+            ])
+          )
+          || (
+            isPharmacy()
+            && resource.data.status == 'pending'
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['lastResponseAt', 'lastPharmacyName'])
+          )
+        );
+
+      allow delete: if signedIn() && resource.data.patientId == request.auth.uid;
+
+      match /responses/{pharmacyId} {
+        allow read: if signedIn()
+          && (get(/databases/$(database)/documents/requests/$(requestId)).data.patientId == request.auth.uid
+            || (isPharmacy() && request.auth.uid == pharmacyId));
+
+        allow create, update: if isPharmacy()
+          && request.auth.uid == pharmacyId
+          && request.resource.data.pharmacyId == pharmacyId
+          && request.resource.data.pharmacyName is string;
+
+        allow delete: if signedIn()
+          && get(/databases/$(database)/documents/requests/$(requestId)).data.patientId == request.auth.uid;
+      }
+    }
+  }
+}

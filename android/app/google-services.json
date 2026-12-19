@@ -1,0 +1,78 @@
+{
+  "project_info": {
+    "project_number": "362741960642",
+    "project_id": "roshta-app",
+    "storage_bucket": "roshta-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:362741960642:android:9304507d152b820d7d905b",
+        "android_client_info": {
+          "package_name": "com.mohamedahmed.roshta"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "362741960642-7gm77dh9opespfk0qc2b3u37b2t2mvkr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mohamedahmed.roshta",
+            "certificate_hash": "a00656b04888c4905cec34818bd4c72ff5305f78"
+          }
+        },
+        {
+          "client_id": "362741960642-f88su6ge318sjal642h56lottmd8j4ev.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mohamedahmed.roshta",
+            "certificate_hash": "c41c165c76c825d6b0af9975a72a3e4d438cece7"
+          }
+        },
+        {
+          "client_id": "362741960642-n2rdj43k3me4jnpj1v5rm8mo29bhala6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mohamedahmed.roshta",
+            "certificate_hash": "f1e1b714374857b2b78fbabb2d093ecdf7966cf0"
+          }
+        },
+        {
+          "client_id": "362741960642-suosb5icvs1q9mtr7iaf4irv86kitfm7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mohamedahmed.roshta",
+            "certificate_hash": "63de4c29ba5e7e7497675a40c42afeade4fd36e3"
+          }
+        },
+        {
+          "client_id": "362741960642-pa0qif37v51is4j8n9kehrfkg9vfehun.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQ3i0LaqVDi_MZlZNGS-k58C2WK-t6YEw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "362741960642-pa0qif37v51is4j8n9kehrfkg9vfehun.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "362741960642-chvt11l788h9265o8ktuvr2cccrprl2k.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.roshta"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

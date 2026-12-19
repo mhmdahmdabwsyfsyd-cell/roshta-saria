@@ -1,0 +1,4 @@
+-keep class com.google.android.gms.auth.** { *; }
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+-keep class androidx.credentials.** { *; }
+-dontwarn com.google.android.gms.**
