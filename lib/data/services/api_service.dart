@@ -206,7 +206,7 @@ class ApiService {
   /// ملاحظة: المفتاح 'helloworld' مخصص للتجربة المجانية، ويمكنك استبداله بمفتاح مجاني خاص بك من ocr.space
   Future<String> extractTextFromPrescription(
     File imageFile, {
-    String apiKey = 'K8719537088517388957',
+    String apiKey = '#hello',
   }) async {
     final base64Image = await ImageHelper.compressAndEncode(imageFile);
     final uri = Uri.https('api.ocr.space', '/parse/image');
